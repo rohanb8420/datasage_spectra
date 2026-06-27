@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme (default) */
+    --bg-base: 220 13% 9%;
+    --bg-surface: 220 13% 11%;
+    --bg-elevated: 220 13% 14%;
+    --bg-overlay: 220 13% 17%;
+
+    --border: 220 11% 20%;
+    --border-subtle: 220 11% 17%;
+
+    --text-primary: 220 14% 93%;
+    --text-secondary: 220 10% 65%;
+    --text-tertiary: 220 8% 45%;
+    --text-inverse: 220 13% 9%;
+
+    --accent: 226 70% 58%;
+    --accent-hover: 226 70% 64%;
+    --accent-muted: 226 30% 20%;
+
+    --status-success: 145 65% 42%;
+    --status-warning: 38 90% 52%;
+    --status-error: 4 86% 55%;
+    --status-info: 200 80% 50%;
+
+    /* shadcn compatibility */
+    --background: 220 13% 9%;
+    --foreground: 220 14% 93%;
+    --card: 220 13% 11%;
+    --card-foreground: 220 14% 93%;
+    --popover: 220 13% 14%;
+    --popover-foreground: 220 14% 93%;
+    --primary: 226 70% 58%;
+    --primary-foreground: 220 14% 93%;
+    --secondary: 220 13% 14%;
+    --secondary-foreground: 220 14% 93%;
+    --muted: 220 13% 14%;
+    --muted-foreground: 220 8% 50%;
+    --destructive: 4 86% 55%;
+    --destructive-foreground: 220 14% 93%;
+    --input: 220 11% 20%;
+    --ring: 226 70% 58%;
+    --radius: 8px;
+  }
+
+  .light {
+    --bg-base: 220 20% 97%;
+    --bg-surface: 0 0% 100%;
+    --bg-elevated: 220 14% 96%;
+    --bg-overlay: 220 13% 93%;
+
+    --border: 220 13% 87%;
+    --border-subtle: 220 13% 91%;
+
+    --text-primary: 220 40% 10%;
+    --text-secondary: 220 15% 40%;
+    --text-tertiary: 220 10% 60%;
+    --text-inverse: 0 0% 100%;
+
+    --accent: 226 70% 50%;
+    --accent-hover: 226 70% 44%;
+    --accent-muted: 226 70% 94%;
+
+    --status-success: 145 65% 35%;
+    --status-warning: 38 90% 44%;
+    --status-error: 4 86% 48%;
+    --status-info: 200 80% 42%;
+
+    --background: 220 20% 97%;
+    --foreground: 220 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+    --primary: 226 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 13% 94%;
+    --secondary-foreground: 220 40% 10%;
+    --muted: 220 13% 94%;
+    --muted-foreground: 220 10% 50%;
+    --destructive: 4 86% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --input: 220 13% 87%;
+    --ring: 226 70% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: hsl(var(--accent-muted));
+    color: hsl(var(--text-primary));
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .text-bdt::before { content: "৳ "; }
+
+  .kanban-column {
+    min-width: 220px;
+    max-width: 260px;
+  }
+
+  .glass-panel {
+    background: hsl(var(--bg-elevated) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid line { stroke: hsl(220 11% 20%); }
+.recharts-text { fill: hsl(220 8% 50%) !important; font-size: 11px; }
+.recharts-legend-item-text { color: hsl(220 10% 65%) !important; font-size: 11px !important; }
+.recharts-tooltip-wrapper { z-index: 50; }
+
+/* Commodity ticker */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-animate {
+  animation: ticker-scroll 60s linear infinite;
+}
+.ticker-animate:hover {
+  animation-play-state: paused;
+}
